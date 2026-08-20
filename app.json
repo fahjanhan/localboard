@@ -1,13 +1,20 @@
 {
   "expo": {
-    "name": "localboard",
+    "name": "LocalBoard",
     "slug": "localboard",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "localboard",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.localboard.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "LocalBoard needs your location to show nearby posts and communities.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "LocalBoard uses your location to show nearby content."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +23,31 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.localboard.app",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-splash-screen",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "LocalBoard needs your location to show nearby posts and communities."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "LocalBoard needs access to your photos to attach images to posts."
+        }
+      ]
+    ]
   }
 }
